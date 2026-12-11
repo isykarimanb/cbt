@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 class AdminSeeder extends Seeder
 {
@@ -13,6 +14,11 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
+        $role = Role::firstOrCreate([
+            'name' => 'admin',
+            'guard_name' => 'web',
+        ]);
+
         $admin = User::updateOrCreate(
             ['email' => 'admin@isykariman.id'],
             [
@@ -23,6 +29,6 @@ class AdminSeeder extends Seeder
             ]
         );
 
-        $admin->syncRoles(['admin']);
+        $admin->syncRoles([$role]);
     }
 }
